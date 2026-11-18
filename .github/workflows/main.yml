@@ -18,6 +18,11 @@ jobs:
     - uses: actions/checkout@v4
     - name: install dependencies
       run: |
+          # Ubuntu 26.04 runners enable amd64v3 package variants, whose
+          # gnu-efi libraries use SSE4/AVX instructions that QEMU's default
+          # CPU (and older x86-64 hardware) lacks. Use the baseline builds.
+          echo 'APT::Architecture-Variants "amd64";' |
+              sudo tee /etc/apt/apt.conf.d/99-baseline-variant
           sudo apt update --yes
           sudo apt install -o Acquire::Retries=3 --yes \
               build-essential         \
