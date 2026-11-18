@@ -39,7 +39,7 @@ all: main.efi
 %.efi: %.so
 	objcopy -j .text -j .sdata -j .data -j .rodata \
 		-j .dynamic -j .dynsym -j .rel -j .rela -j .reloc \
-		--target efi-app-$(ARCH) --subsystem=10 $< $@
+		-O efi-app-$(ARCH) --subsystem=10 $< $@
 
 %.o: %.c
 	$(CC) $(CFLAGS) -c $< -o $@
